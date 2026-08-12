@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HH Goa 2026 | Builder ID</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#0a1710; --panel:#0f2318; --panel-2:#132c1e; --line:#20402c;
+  --ink:#dbe6dc; --ink-dim:#7fa08a; --yellow:#e8d44a; --pink:#ff1f6d; --pink-dim:#7a0f34;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink); font-family:'JetBrains Mono',monospace;
+  min-height:100vh;
+  background-image:linear-gradient(rgba(232,212,74,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,212,74,0.035) 1px, transparent 1px);
+  background-size:34px 34px; overflow-x:hidden;
+}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-size:11px;letter-spacing:0.08em;color:var(--ink-dim);border-bottom:1px solid var(--line);}
+.hero{padding:40px 22px 24px;position:relative;}
+.hero .eyebrow{font-size:11px;letter-spacing:0.25em;color:var(--ink-dim);margin-bottom:14px;}
+.hero h1{font-family:'Fraunces',serif;font-weight:700;font-style:italic;font-size:clamp(38px,12vw,58px);line-height:0.92;margin:0 0 6px;color:var(--yellow);text-shadow:2px 2px 0 var(--pink-dim);}
+.hero .devanagari{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:clamp(26px,8vw,36px);color:var(--ink);opacity:0.9;margin:0 0 14px;}
+.hero .meta{font-size:11px;letter-spacing:0.12em;color:var(--ink-dim);display:flex;gap:14px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:14px;}
+.hero .meta span b{color:var(--ink);}
+.registry{margin:22px 0 0;padding:20px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg, rgba(232,212,74,0.04), transparent);}
+.registry p{font-size:13px;line-height:1.6;color:var(--ink-dim);margin:0 0 16px;}
+.btn-init{width:100%;background:var(--pink);border:none;color:#fff;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;letter-spacing:0.04em;padding:16px 18px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.btn-init:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,31,109,0.35);}
+
+.overlay{position:fixed;inset:0;background:rgba(4,10,7,0.75);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto;z-index:50;}
+.overlay.open{display:flex;}
+.panel{width:100%;max-width:460px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 20px 26px;box-shadow:0 30px 80px rgba(0,0,0,0.5);}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+.panel-head h2{font-family:'Fraunces',serif;font-style:italic;font-weight:700;font-size:27px;color:var(--yellow);margin:0;}
+.cancel{background:none;border:none;color:var(--ink-dim);font-family:inherit;font-size:11px;letter-spacing:0.1em;cursor:pointer;padding:6px 0;}
+.cancel:hover{color:var(--ink);}
+
+.tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:18px;}
+.tab{flex:1;padding:12px 0;text-align:center;font-size:12px;font-weight:600;letter-spacing:0.08em;background:transparent;color:var(--ink-dim);border:none;cursor:pointer;font-family:inherit;border-right:1px solid var(--line);}
+.tab:last-child{border-right:none;}
+.tab.active{background:var(--ink);color:var(--bg);}
+
+label.field-label{display:block;font-size:11px;letter-spacing:0.1em;color:var(--ink-dim);margin:14px 0 7px;}
+input[type=text], textarea{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:12px 13px;color:var(--ink);font-family:inherit;font-size:14px;}
+textarea{resize:none;min-height:48px;}
+input[type=text]::placeholder, textarea::placeholder{color:#3f5a49;}
+input[type=text]:focus, textarea:focus{outline:none;border-color:var(--yellow);}
+
+.member-block{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:16px;background:rgba(19,44,30,0.4);}
+.member-block-title{font-size:11px;letter-spacing:0.12em;color:var(--yellow);font-weight:700;margin-bottom:10px;}
+.attach{border:1px dashed var(--line);border-radius:8px;padding:14px;text-align:center;font-size:12px;letter-spacing:0.05em;color:var(--ink-dim);cursor:pointer;position:relative;overflow:hidden;background:var(--panel-2);height:auto;}
+.attach.filled{border-style:solid;border-color:var(--yellow);padding:0;height:110px;}
+.attach.filled img{width:100%;height:100%;object-fit:cover;display:block;}
+.attach input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+
+.mint{width:100%;margin-top:22px;background:var(--pink);border:none;color:#fff;font-family:inherit;font-weight:700;font-size:15px;letter-spacing:0.04em;padding:16px 18px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.mint:disabled{opacity:0.4;cursor:not-allowed;}
+.hint{font-size:10px;color:var(--ink-dim);margin-top:8px;text-align:center;}
+
+/* crop editor */
+.crop-viewport{width:340px;max-width:100%;height:252px;margin:0 auto;border-radius:8px;overflow:hidden;position:relative;background:#000;border:1px solid var(--line);touch-action:none;cursor:grab;}
+.crop-viewport:active{cursor:grabbing;}
+.crop-viewport img{position:absolute;top:50%;left:50%;user-select:none;pointer-events:none;will-change:transform;}
+.zoom-row{display:flex;align-items:center;gap:10px;margin-top:14px;}
+.zoom-row input[type=range]{flex:1;accent-color:var(--pink);}
+.zoom-row span{font-size:11px;color:var(--ink-dim);}
+
+/* result */
+.result-panel{max-width:400px;}
+.carousel-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.carousel-nav button{background:var(--panel-2);border:1px solid var(--line);color:var(--ink);font-family:inherit;font-weight:700;padding:8px 14px;border-radius:6px;cursor:pointer;}
+.carousel-nav span{font-size:12px;letter-spacing:0.08em;color:var(--ink-dim);}
+.card-preview{width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px;background:#000;}
+.card-preview canvas{width:100%;display:block;}
+.result-actions{display:flex;gap:10px;}
+.btn-secondary, .btn-post{flex:1;font-family:inherit;font-weight:700;font-size:13px;letter-spacing:0.03em;padding:14px 10px;border-radius:8px;cursor:pointer;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-secondary{background:var(--panel-2);color:var(--ink);}
+.btn-post{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
+.new-btn{width:100%;margin-top:12px;background:none;border:none;color:var(--ink-dim);font-family:inherit;font-size:11px;letter-spacing:0.1em;padding:10px;cursor:pointer;}
+.new-btn:hover{color:var(--ink);}
+
+.footer-note{padding:26px 22px 60px;font-size:11px;color:var(--ink-dim);line-height:1.8;text-align:center;}
+.footer-note b{color:var(--yellow);}
+@media(min-width:600px){.hero{padding:60px 22px 36px;text-align:center;}.hero .meta{justify-content:center;}.registry{max-width:520px;margin-left:auto;margin-right:auto;}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span id="clock">--:--</span><a href="index.html" style="color:var(--ink-dim);text-decoration:none;letter-spacing:0.08em;">&larr; HOME</a></div>
+
+<div class="hero">
+  <div class="eyebrow">BUILDER REGISTRY // 2026 RESIDENCY</div>
+  <h1>Hacker House</h1>
+  <div class="devanagari">गोवा</div>
+  <div class="meta"><span>GOA, INDIA</span><span>28&ndash;31 OCT 2026</span><span><b>#FrameInGoa</b></span></div>
+  <div class="registry">
+    <p>Mint your personalized Builder ID. For Duo/Trio, each teammate gets their own individually generated card.</p>
+    <button class="btn-init" id="initBtn">INITIALIZE GENERATOR <span>&rarr;</span></button>
+  </div>
+</div>
+<div class="footer-note">Built for <b>#FrameInGoa</b> &middot; no login, no wait &middot; download & post straight to X</div>
+
+<!-- Configure overlay -->
+<div class="overlay" id="configOverlay">
+  <div class="panel">
+    <div class="panel-head"><h2>Configure ID</h2><button class="cancel" id="cancelBtn">[ CANCEL ]</button></div>
+
+    <div class="tabs">
+      <button class="tab active" data-class="SOLO">SOLO</button>
+      <button class="tab" data-class="DUO">DUO</button>
+      <button class="tab" data-class="TRIO">TRIO</button>
+    </div>
+
+    <div id="teamFieldsWrap" style="display:none;">
+      <label class="field-label">TEAM NAME</label>
+      <input type="text" id="teamNameInput" placeholder="e.g. Night Owls" maxlength="30">
+      <label class="field-label">ONE LINE ABOUT YOUR TEAM</label>
+      <textarea id="taglineInput" placeholder="e.g. Shipping chaos into something that works" maxlength="80"></textarea>
+    </div>
+
+    <div id="membersWrap"></div>
+
+    <button class="mint" id="mintBtn" disabled>MINT PASS<span id="mintCountLabel"></span> <span>&rarr;</span></button>
+    <div class="hint">Each teammate gets their own photo, name & role &middot; tap a photo to crop/reposition it</div>
+  </div>
+</div>
+
+<!-- Crop overlay -->
+<div class="overlay" id="cropOverlay">
+  <div class="panel">
+    <div class="panel-head"><h2>Adjust Photo</h2><button class="cancel" id="cropCancelBtn">[ CANCEL ]</button></div>
+    <div class="crop-viewport" id="cropViewport"><img id="cropImg" alt=""></div>
+    <div class="zoom-row"><span>&minus;</span><input type="range" id="zoomSlider" min="100" max="300" value="100"><span>+</span></div>
+    <div class="hint">Drag to reposition &middot; slide to zoom</div>
+    <button class="mint" id="cropConfirmBtn">USE PHOTO <span>&rarr;</span></button>
+  </div>
+</div>
+
+<!-- Result overlay -->
+<div class="overlay" id="resultOverlay">
+  <div class="panel result-panel">
+    <div class="panel-head"><h2 id="resultTitle">Resident ID</h2><button class="cancel" id="closeResultBtn">[ CLOSE ]</button></div>
+    <div class="carousel-nav" id="carouselNav" style="display:none;">
+      <button id="prevCardBtn">&larr; PREV</button>
+      <span id="cardIndexLabel">1 / 2</span>
+      <button id="nextCardBtn">NEXT &rarr;</button>
+    </div>
+    <div class="card-preview"><canvas id="cardCanvas" width="1080" height="1350"></canvas></div>
+    <div class="result-actions">
+      <button class="btn-secondary" id="saveBtn">&darr; SAVE .PNG</button>
+      <button class="btn-post" id="postBtn">POST TO X</button>
+    </div>
+    <button class="new-btn" id="newBtn">[ NEW ] START OVER</button>
+  </div>
+</div>
+
+<script>
+const state = { cls:'SOLO', members:[{name:'',stack:'',cropped:null}], teamName:'', tagline:'' };
+let currentCardIndex = 0;
+let cardDataUrls = []; // rendered final card dataURLs per member
+
+const clockEl = document.getElementById('clock');
+function tick(){
+  const d = new Date(); let h=d.getHours(), m=d.getMinutes();
+  const ap = h>=12?'PM':'AM'; h=h%12; if(h===0) h=12;
+  clockEl.textContent = h+':'+String(m).padStart(2,'0')+' '+ap;
+}
+tick(); setInterval(tick,15000);
+
+const configOverlay = document.getElementById('configOverlay');
+const resultOverlay = document.getElementById('resultOverlay');
+const cropOverlay = document.getElementById('cropOverlay');
+document.getElementById('initBtn').onclick = ()=>configOverlay.classList.add('open');
+document.getElementById('cancelBtn').onclick = ()=>configOverlay.classList.remove('open');
+document.getElementById('closeResultBtn').onclick = ()=>resultOverlay.classList.remove('open');
+document.getElementById('newBtn').onclick = ()=>{ resultOverlay.classList.remove('open'); configOverlay.classList.add('open'); };
+
+const tabs = document.querySelectorAll('.tab');
+const teamFieldsWrap = document.getElementById('teamFieldsWrap');
+const membersWrap = document.getElementById('membersWrap');
+const teamNameInput = document.getElementById('teamNameInput');
+const taglineInput = document.getElementById('taglineInput');
+const mintBtn = document.getElementById('mintBtn');
+const mintCountLabel = document.getElementById('mintCountLabel');
+
+function slotsFor(cls){ return cls==='SOLO'?1:cls==='DUO'?2:3; }
+
+function renderMembers(){
+  const n = slotsFor(state.cls);
+  while(state.members.length < n) state.members.push({name:'',stack:'',cropped:null});
+  state.members = state.members.slice(0,n);
+
+  membersWrap.innerHTML = '';
+  state.members.forEach((m,i)=>{
+    const block = document.createElement('div');
+    block.className = 'member-block';
+    block.innerHTML = `
+      <div class="member-block-title">${n>1?'MEMBER 0'+(i+1):'YOUR DETAILS'}</div>
+      <div class="attach" id="attach${i}">
+        <span class="label">[ + ] ATTACH PHOTO</span>
+        <input type="file" accept="image/*" data-idx="${i}">
+      </div>
+      <label class="field-label">NAME</label>
+      <input type="text" id="name${i}" placeholder="e.g. Alex" maxlength="40" value="${m.name}">
+      <label class="field-label">PRIMARY STACK</label>
+      <input type="text" id="stack${i}" placeholder="e.g. Frontend Developer" maxlength="40" value="${m.stack}">
+    `;
+    membersWrap.appendChild(block);
+
+    if(m.cropped){
+      const a = document.getElementById('attach'+i);
+      a.classList.add('filled');
+      a.innerHTML = `<img src="${m.cropped}"><input type="file" accept="image/*" data-idx="${i}">`;
+    }
+
+    block.querySelector(`input[type=file]`).addEventListener('change', e=>{
+      const file = e.target.files[0]; if(!file) return;
+      const reader = new FileReader();
+      reader.onload = ev=> openCrop(i, ev.target.result);
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('name'+i).addEventListener('input', e=>{ state.members[i].name = e.target.value; validate(); });
+    document.getElementById('stack'+i).addEventListener('input', e=>{ state.members[i].stack = e.target.value; validate(); });
+  });
+  mintCountLabel.textContent = n>1 ? (' (\u00d7'+n+')') : '';
+}
+
+tabs.forEach(t=>{
+  t.addEventListener('click', ()=>{
+    tabs.forEach(x=>x.classList.remove('active')); t.classList.add('active');
+    state.cls = t.dataset.class;
+    teamFieldsWrap.style.display = state.cls==='SOLO' ? 'none' : 'block';
+    renderMembers();
+    validate();
+  });
+});
+renderMembers();
+
+teamNameInput.addEventListener('input', ()=>{ state.teamName = teamNameInput.value; validate(); });
+taglineInput.addEventListener('input', ()=>{ state.tagline = taglineInput.value; });
+
+function validate(){
+  const allFilled = state.members.every(m=>m.name.trim() && m.stack.trim() && m.cropped);
+  const teamOk = state.cls==='SOLO' || state.teamName.trim().length>0;
+  mintBtn.disabled = !(allFilled && teamOk);
+}
+
+/* ---------------- crop editor ---------------- */
+let cropIdx = null, cropImgEl = document.getElementById('cropImg'), cropViewport = document.getElementById('cropViewport');
+let cropNaturalW=0, cropNaturalH=0, cropBaseScale=1, cropUserScale=1, cropX=0, cropY=0;
+const CROP_VW = 340, CROP_VH = 252, OUT_W = 1080, OUT_H = 800;
+const zoomSlider = document.getElementById('zoomSlider');
+
+function openCrop(idx, src){
+  cropIdx = idx;
+  cropImgEl.src = src;
+  cropX = 0; cropY = 0; cropUserScale = 1; zoomSlider.value = 100;
+  cropImgEl.onload = ()=>{
+    cropNaturalW = cropImgEl.naturalWidth; cropNaturalH = cropImgEl.naturalHeight;
+    cropBaseScale = Math.max(CROP_VW/cropNaturalW, CROP_VH/cropNaturalH);
+    applyCropTransform();
+  };
+  cropOverlay.classList.add('open');
+}
+function applyCropTransform(){
+  const s = cropBaseScale*cropUserScale;
+  cropImgEl.style.width = cropNaturalW+'px';
+  cropImgEl.style.height = cropNaturalH+'px';
+  cropImgEl.style.transform = `translate(-50%,-50%) translate(${cropX}px, ${cropY}px) scale(${s})`;
+}
+zoomSlider.addEventListener('input', ()=>{ cropUserScale = zoomSlider.value/100; applyCropTransform(); });
+
+let dragging=false, dragStartX=0, dragStartY=0, origX=0, origY=0;
+cropViewport.addEventListener('pointerdown', e=>{
+  dragging=true; dragStartX=e.clientX; dragStartY=e.clientY; origX=cropX; origY=cropY;
+  cropViewport.setPointerCapture(e.pointerId);
+});
+cropViewport.addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  cropX = origX + (e.clientX-dragStartX);
+  cropY = origY + (e.clientY-dragStartY);
+  applyCropTransform();
+});
+cropViewport.addEventListener('pointerup', ()=>dragging=false);
+cropViewport.addEventListener('pointercancel', ()=>dragging=false);
+
+document.getElementById('cropCancelBtn').addEventListener('click', ()=>cropOverlay.classList.remove('open'));
+document.getElementById('cropConfirmBtn').addEventListener('click', ()=>{
+  const out = document.createElement('canvas'); out.width=OUT_W; out.height=OUT_H;
+  const octx = out.getContext('2d');
+  const scaleFactor = OUT_W/CROP_VW;
+  octx.save();
+  octx.translate(OUT_W/2, OUT_H/2);
+  octx.translate(cropX*scaleFactor, cropY*scaleFactor);
+  octx.scale(cropUserScale, cropUserScale);
+  octx.scale(cropBaseScale*scaleFactor, cropBaseScale*scaleFactor);
+  octx.drawImage(cropImgEl, -cropNaturalW/2, -cropNaturalH/2);
+  octx.restore();
+  const dataUrl = out.toDataURL('image/jpeg', 0.92);
+  state.members[cropIdx].cropped = dataUrl;
+  const a = document.getElementById('attach'+cropIdx);
+  a.classList.add('filled');
+  a.innerHTML = `<img src="${dataUrl}"><input type="file" accept="image/*" data-idx="${cropIdx}">`;
+  a.querySelector('input').addEventListener('change', e=>{
+    const file = e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev=> openCrop(cropIdx, ev.target.result);
+    reader.readAsDataURL(file);
+  });
+  cropOverlay.classList.remove('open');
+  validate();
+});
+
+/* ---------------- card rendering ---------------- */
+function loadImg(src){ return new Promise(res=>{ const img=new Image(); img.onload=()=>res(img); img.src=src; }); }
+function roundRectClip(ctx,x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); ctx.clip();
+}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){
+  const words = text.split(' '); let line='', cy=y;
+  for(let i=0;i<words.length;i++){
+    const test = line+words[i]+' ';
+    if(ctx.measureText(test).width > maxWidth && line){ ctx.fillText(line,x,cy); line=words[i]+' '; cy+=lineHeight; }
+    else line = test;
+  }
+  ctx.fillText(line,x,cy);
+  return cy;
+}
+
+async function drawMemberCard(member, idx, total){
+  const canvas = document.createElement('canvas'); canvas.width=1080; canvas.height=1350;
+  const ctx = canvas.getContext('2d');
+  const W=1080, H=1350;
+
+  ctx.fillStyle = '#0a1710'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = 'rgba(232,212,74,0.06)'; ctx.lineWidth=1;
+  for(let x=0;x<W;x+=54){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(let y=0;y<H;y+=54){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  ctx.strokeStyle = '#20402c'; ctx.lineWidth=3; ctx.strokeRect(24,24,W-48,H-48);
+  ctx.strokeStyle = '#e8d44a'; ctx.lineWidth=5;
+  const bl=40, m=40;
+  [[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]].forEach(([cx,cy,dx,dy])=>{
+    ctx.beginPath(); ctx.moveTo(cx,cy+bl*dy); ctx.lineTo(cx,cy); ctx.lineTo(cx+bl*dx,cy); ctx.stroke();
+  });
+
+  ctx.fillStyle = '#7fa08a'; ctx.font = '600 22px "JetBrains Mono", monospace';
+  ctx.fillText('BUILDER REGISTRY // 2026', 60, 92);
+  ctx.textAlign='right'; ctx.fillText('GOA, INDIA', W-60, 92); ctx.textAlign='left';
+
+  ctx.fillStyle='#e8d44a'; ctx.font='italic 700 62px "Fraunces", serif';
+  ctx.fillText('Hacker House', 58, 166);
+  ctx.font='italic 600 40px "Fraunces", serif'; ctx.fillStyle='#dbe6dc';
+  ctx.fillText('गोवा', 58, 218);
+
+  ctx.strokeStyle='rgba(232,212,74,0.35)'; ctx.setLineDash([6,6]);
+  ctx.beginPath(); ctx.moveTo(60,246); ctx.lineTo(W-60,246); ctx.stroke(); ctx.setLineDash([]);
+
+  ctx.fillStyle='#ff1f6d'; ctx.font='700 20px "JetBrains Mono", monospace';
+  const clsW = ctx.measureText(state.cls).width+40;
+  ctx.fillRect(58,272,clsW,44);
+  ctx.fillStyle='#fff'; ctx.fillText(state.cls, 58+20, 272+29);
+  ctx.fillStyle='#7fa08a'; ctx.font='500 18px "JetBrains Mono", monospace';
+  let hx = 58+clsW+20;
+  ctx.fillText('#FrameInGoa', hx, 272+29);
+  if(total>1){
+    ctx.textAlign='right'; ctx.fillStyle='#7fa08a'; ctx.font='600 18px "JetBrains Mono", monospace';
+    ctx.fillText((idx+1)+' / '+total, W-58, 272+29); ctx.textAlign='left';
+  }
+
+  // photo
+  const px=58, py=336, pw=W-116, ph=714;
+  ctx.save(); roundRectClip(ctx,px,py,pw,ph,16);
+  const img = await loadImg(member.cropped);
+  ctx.drawImage(img, px,py,pw,ph);
+  ctx.restore();
+  ctx.strokeStyle='#e8d44a'; ctx.lineWidth=3; ctx.strokeRect(px,py,pw,ph);
+
+  // name / stack — BIG
+  let ty = py+ph+66;
+  ctx.fillStyle='#7fa08a'; ctx.font='600 18px "JetBrains Mono", monospace';
+  ctx.fillText('IDENTIFIER', 58, ty);
+  ctx.fillStyle='#e8d44a'; ctx.font='italic 700 56px "Fraunces", serif';
+  ty = wrapText(ctx, member.name.trim(), 58, ty+56, W-116, 58);
+
+  ty += 44;
+  ctx.fillStyle='#7fa08a'; ctx.font='600 18px "JetBrains Mono", monospace';
+  ctx.fillText('PRIMARY STACK', 58, ty);
+  ctx.fillStyle='#f2f6f2'; ctx.font='700 34px "JetBrains Mono", monospace';
+  ty = wrapText(ctx, member.stack.trim(), 58, ty+42, W-116, 40);
+
+  if(state.cls!=='SOLO'){
+    ty += 40;
+    ctx.strokeStyle='rgba(232,212,74,0.25)'; ctx.setLineDash([5,5]);
+    ctx.beginPath(); ctx.moveTo(58,ty); ctx.lineTo(W-58,ty); ctx.stroke(); ctx.setLineDash([]);
+    ty += 34;
+    ctx.fillStyle='#7fa08a'; ctx.font='600 16px "JetBrains Mono", monospace';
+    ctx.fillText('TEAM', 58, ty);
+    ctx.fillStyle='#dbe6dc'; ctx.font='700 26px "JetBrains Mono", monospace';
+    ctx.fillText(state.teamName.trim(), 58, ty+34);
+    if(state.tagline.trim()){
+      ctx.fillStyle='#ff1f6d'; ctx.font='italic 500 21px "Fraunces", serif';
+      wrapText(ctx, '"'+state.tagline.trim()+'"', 58, ty+72, W-116, 28);
+    }
+  }
+
+  ctx.strokeStyle='rgba(232,212,74,0.35)'; ctx.setLineDash([6,6]);
+  ctx.beginPath(); ctx.moveTo(60,H-90); ctx.lineTo(W-60,H-90); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#7fa08a'; ctx.font='500 16px "JetBrains Mono", monospace';
+  ctx.fillText('28–31 OCT 2026 · RESIDENCY PASS', 58, H-56);
+  ctx.textAlign='right'; ctx.fillStyle='#e8d44a';
+  ctx.fillText('RESIDENT ID', W-58, H-56); ctx.textAlign='left';
+
+  return canvas.toDataURL('image/png');
+}
+
+mintBtn.addEventListener('click', async ()=>{
+  const total = state.members.length;
+  cardDataUrls = [];
+  for(let i=0;i<total;i++){
+    const url = await drawMemberCard(state.members[i], i, total);
+    cardDataUrls.push(url);
+  }
+  currentCardIndex = 0;
+  showResultCard();
+  configOverlay.classList.remove('open');
+  resultOverlay.classList.add('open');
+});
+
+const carouselNav = document.getElementById('carouselNav');
+const cardIndexLabel = document.getElementById('cardIndexLabel');
+const resultTitle = document.getElementById('resultTitle');
+
+async function showResultCard(){
+  const canvas = document.getElementById('cardCanvas'); const ctx = canvas.getContext('2d');
+  const img = await loadImg(cardDataUrls[currentCardIndex]);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(img,0,0);
+  const total = state.members.length;
+  if(total>1){
+    carouselNav.style.display='flex';
+    cardIndexLabel.textContent = (currentCardIndex+1)+' / '+total;
+    resultTitle.textContent = state.members[currentCardIndex].name.trim()+"'s ID";
+  } else {
+    carouselNav.style.display='none';
+    resultTitle.textContent = 'Resident ID';
+  }
+}
+document.getElementById('prevCardBtn').addEventListener('click', ()=>{
+  currentCardIndex = (currentCardIndex-1+state.members.length)%state.members.length; showResultCard();
+});
+document.getElementById('nextCardBtn').addEventListener('click', ()=>{
+  currentCardIndex = (currentCardIndex+1)%state.members.length; showResultCard();
+});
+
+document.getElementById('saveBtn').addEventListener('click', ()=>{
+  const a = document.createElement('a');
+  const safeName = (state.members[currentCardIndex].name.trim()||'builder').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  a.href = cardDataUrls[currentCardIndex];
+  a.download = `hh-goa-2026-${safeName}.png`;
+  a.click();
+});
+
+document.getElementById('postBtn').addEventListener('click', async ()=>{
+  const caption = "I just minted my Builder ID for Hacker House Goa 2026 🇮🇳 #FrameInGoa";
+  const res = await fetch(cardDataUrls[currentCardIndex]);
+  const blob = await res.blob();
+  const safeName = (state.members[currentCardIndex].name.trim()||'builder').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  const file = new File([blob], `hh-goa-2026-${safeName}.png`, {type:'image/png'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({ files:[file], text: caption }); return; }catch(e){}
+  }
+  const a = document.createElement('a'); a.href=cardDataUrls[currentCardIndex]; a.download=`hh-goa-2026-${safeName}.png`; a.click();
+  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(caption), '_blank');
+});
+</script>
+</body>
+</html>
